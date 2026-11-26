@@ -1559,7 +1559,161 @@
   .exam-result-dual-status{margin:7px 0;padding:7px 10px;border-radius:9px;background:#f1f4f8;color:#43536d;font-size:12px;line-height:1.5}
   .exam-result-dual-status.review{background:#fff5e5;color:#8a5b16}
   @media(max-width:600px){.exam-attempt-history-card{padding:12px}.exam-attempt-history-actions .btn{width:100%;justify-content:center}.exam-attempt-history-card-top{gap:8px}}
-</style></head>
+</style>
+<style id="mathspark-home-today-dashboard-v1">
+  /* Replace the legacy hero at the top of Home with a schedule-first dashboard. */
+  #view-home > .hero,
+  #view-home > .stats { display:none !important; }
+  #view-home .home-study-dashboard {
+    display:grid; gap:16px; width:100%; min-width:0; margin:0 0 22px;
+  }
+  #view-home .home-dashboard-heading {
+    display:flex; align-items:flex-end; justify-content:space-between; gap:14px; min-width:0;
+    padding:0 2px 1px;
+  }
+  #view-home .home-dashboard-heading-copy { min-width:0; }
+  #view-home .home-dashboard-heading h1 {
+    margin:0; color:var(--ink); font-size:clamp(25px,2.3vw,31px); line-height:1.12; letter-spacing:-.025em;
+  }
+  #view-home .home-dashboard-heading p {
+    margin:5px 0 0; color:var(--muted); font-size:14px; line-height:1.35;
+  }
+  #view-home .home-dashboard-streak {
+    display:inline-flex; align-items:center; gap:7px; flex:0 0 auto;
+    padding:7px 11px; border:1px solid #eadfca; border-radius:999px;
+    background:#fffaf0; color:#805d22; font-size:12px; font-weight:700; white-space:nowrap;
+  }
+  #view-home .home-dashboard-streak img { width:21px; height:21px; object-fit:contain; }
+  #view-home .home-dashboard-main {
+    display:grid; grid-template-columns:minmax(0,1.08fr) minmax(300px,.92fr);
+    gap:14px; align-items:stretch; min-width:0;
+  }
+  #view-home .home-next-lesson-card {
+    display:flex; flex-direction:column; align-items:stretch; min-width:0; min-height:245px;
+    padding:18px; border-radius:17px; color:#fff;
+    background:linear-gradient(145deg,#1d2b50 0%,#1c2b50 62%,#273b68 100%);
+    box-shadow:0 9px 24px rgba(29,43,80,.13);
+  }
+  #view-home .home-next-lesson-kicker {
+    display:flex; align-items:center; gap:9px; min-width:0; color:#dce4f4;
+    font-size:13px; line-height:1.2;
+  }
+  #view-home .home-next-lesson-icon {
+    width:30px; height:30px; flex:0 0 30px; display:grid; place-items:center;
+    border:1px solid rgba(255,255,255,.18); border-radius:9px; background:rgba(255,255,255,.1);
+  }
+  #view-home .home-next-lesson-icon svg { width:17px; height:17px; }
+  #view-home .home-next-lesson-status {
+    margin-left:auto; padding:5px 8px; border-radius:999px; background:rgba(255,255,255,.12);
+    color:#f1dfb6; font-size:9px; font-weight:800; letter-spacing:.08em; white-space:nowrap;
+  }
+  #view-home .home-next-lesson-card h2 {
+    margin:13px 0 3px; color:#fff; font-size:clamp(22px,2vw,27px); line-height:1.15;
+    overflow-wrap:anywhere;
+  }
+  #view-home .home-next-lesson-time { margin:0; color:#d6dced; font-size:13px; line-height:1.4; }
+  #view-home .home-next-lesson-reminder {
+    display:flex; align-items:center; gap:8px; margin-top:12px; color:#f1dba9; font-size:12px;
+  }
+  #view-home .home-next-lesson-reminder svg { width:15px; height:15px; flex:0 0 15px; }
+  #view-home .home-next-lesson-action {
+    display:flex; align-items:center; justify-content:space-between; gap:10px; width:100%; min-height:43px;
+    margin-top:auto; padding:10px 14px; border:0; border-radius:11px; background:#fffaf2; color:#1d2b50;
+    font:inherit; font-size:14px; font-weight:800; cursor:pointer; transition:transform .16s,background .16s,box-shadow .16s;
+  }
+  #view-home .home-next-lesson-action:hover { transform:translateY(-1px); background:#fff; box-shadow:0 5px 15px rgba(0,0,0,.12); }
+  #view-home .home-next-lesson-action svg { width:18px; height:18px; }
+  #view-home .home-next-lesson-action:focus-visible { outline:3px solid #e3c77e; outline-offset:3px; }
+  #view-home .home-upcoming-panel {
+    display:flex; flex-direction:column; min-width:0; padding:17px;
+    border:1px solid var(--line); border-radius:17px; background:var(--panel);
+  }
+  #view-home .home-upcoming-heading { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:12px; }
+  #view-home .home-upcoming-heading h2 { margin:0; color:var(--ink); font-size:19px; line-height:1.2; }
+  #view-home .home-view-schedule-link {
+    display:inline-flex; align-items:center; gap:3px; padding:4px 0 4px 8px; border:0; background:transparent;
+    color:#92713b; font:inherit; font-size:12px; white-space:nowrap; cursor:pointer;
+  }
+  #view-home .home-view-schedule-link svg { width:15px; height:15px; }
+  #view-home .home-upcoming-list { display:grid; gap:8px; min-width:0; }
+  #view-home .home-upcoming-row {
+    display:grid; grid-template-columns:63px minmax(0,1fr) auto; gap:10px; align-items:center;
+    min-width:0; padding:10px 0; border-top:1px solid #eee9e1;
+  }
+  #view-home .home-upcoming-row:first-child { border-top:0; padding-top:2px; }
+  #view-home .home-upcoming-date {
+    display:flex; flex-direction:column; gap:2px; color:#717887; font-size:11px; line-height:1.25;
+    border-right:1px solid #e6dfd4; padding-right:9px; white-space:nowrap;
+  }
+  #view-home .home-upcoming-date svg { width:14px; height:14px; color:#727b8c; margin-bottom:2px; }
+  #view-home .home-upcoming-topic { min-width:0; color:var(--ink); font-size:13px; font-weight:800; line-height:1.32; overflow-wrap:anywhere; }
+  #view-home .home-upcoming-time { color:#707786; font-size:12px; white-space:nowrap; font-variant-numeric:tabular-nums; }
+  #view-home .home-upcoming-empty {
+    display:flex; align-items:center; min-height:110px; padding:14px; border:1px dashed #e5ddd1;
+    border-radius:12px; color:#777f8e; font-size:13px; line-height:1.5; text-align:center; justify-content:center;
+  }
+  #view-home .home-dashboard-metrics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; min-width:0; }
+  #view-home .home-dashboard-metric {
+    display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; min-height:94px;
+    padding:14px 17px; border:1px solid var(--line); border-radius:15px; background:#fffdf9;
+  }
+  #view-home .home-metric-copy { display:flex; flex-direction:column; align-items:flex-start; min-width:0; }
+  #view-home .home-metric-copy strong { color:var(--ink); font-size:clamp(23px,2.2vw,29px); line-height:1.08; font-variant-numeric:tabular-nums; }
+  #view-home .home-metric-copy span { margin-top:4px; color:#5f6675; font-size:12px; font-weight:700; }
+  #view-home .home-metric-copy small { margin-top:3px; color:#96908a; font-size:10px; line-height:1.25; }
+  #view-home .home-metric-symbol {
+    width:39px; height:39px; flex:0 0 39px; display:grid; place-items:center; border-radius:12px;
+    background:#f5eddd; color:#987238;
+  }
+  #view-home .home-metric-symbol svg { width:19px; height:19px; }
+  #view-home .home-topic-metric .home-metric-symbol { background:#edf0f8; color:#334777; }
+  #view-home .home-session-focus { outline:2px solid #d8b15b !important; outline-offset:3px; border-radius:13px; }
+
+  @media (min-width:1100px) {
+    #view-home .home-dashboard-main { grid-template-columns:minmax(0,1.12fr) minmax(340px,.88fr); gap:16px; }
+    #view-home .home-next-lesson-card { min-height:252px; padding:21px; }
+    #view-home .home-upcoming-panel { padding:19px; }
+  }
+  @media (max-width:850px) {
+    #view-home .home-study-dashboard { gap:13px; margin-bottom:19px; }
+    #view-home .home-dashboard-main { grid-template-columns:minmax(0,1fr); gap:11px; }
+    #view-home .home-next-lesson-card { min-height:212px; padding:16px; }
+    #view-home .home-next-lesson-card h2 { font-size:24px; }
+    #view-home .home-upcoming-panel { padding:14px; }
+    #view-home .home-dashboard-metrics { gap:9px; }
+  }
+  @media (max-width:540px) {
+    #view-home .home-dashboard-heading { align-items:center; gap:8px; }
+    #view-home .home-dashboard-heading h1 { font-size:24px; }
+    #view-home .home-dashboard-heading p { margin-top:3px; font-size:12px; }
+    #view-home .home-dashboard-streak { gap:5px; padding:6px 8px; font-size:10px; }
+    #view-home .home-dashboard-streak img { width:18px; height:18px; }
+    #view-home .home-next-lesson-card { min-height:204px; padding:15px; border-radius:15px; }
+    #view-home .home-next-lesson-kicker { font-size:12px; }
+    #view-home .home-next-lesson-card h2 { margin-top:11px; font-size:23px; }
+    #view-home .home-next-lesson-time { font-size:12px; }
+    #view-home .home-next-lesson-reminder { margin-top:10px; font-size:11px; }
+    #view-home .home-next-lesson-action { min-height:42px; font-size:13px; }
+    #view-home .home-upcoming-heading h2 { font-size:17px; }
+    #view-home .home-upcoming-row { grid-template-columns:59px minmax(0,1fr) auto; gap:8px; padding:9px 0; }
+    #view-home .home-upcoming-topic { font-size:12px; }
+    #view-home .home-upcoming-time { font-size:11px; }
+    #view-home .home-dashboard-metric { min-height:82px; padding:11px 12px; border-radius:13px; }
+    #view-home .home-metric-copy strong { font-size:23px; }
+    #view-home .home-metric-copy span { font-size:10.5px; }
+    #view-home .home-metric-copy small { font-size:9px; }
+    #view-home .home-metric-symbol { width:32px; height:32px; flex-basis:32px; border-radius:10px; }
+    #view-home .home-metric-symbol svg { width:16px; height:16px; }
+  }
+  @media (max-width:360px) {
+    #view-home .home-dashboard-heading h1 { font-size:22px; }
+    #view-home .home-dashboard-streak { font-size:9px; padding:5px 7px; }
+    #view-home .home-upcoming-row { grid-template-columns:54px minmax(0,1fr) auto; gap:6px; }
+    #view-home .home-upcoming-time { font-size:10px; }
+  }
+</style>
+
+</head>
 <body>
 <div class="app">
   <header class="topbar">
@@ -1582,6 +1736,46 @@
     <main class="content">
       <!-- HOME -->
       <section id="view-home" class="view active">
+        <div class="home-study-dashboard" id="homeStudyDashboard">
+          <header class="home-dashboard-heading">
+            <div class="home-dashboard-heading-copy">
+              <h1>Hôm nay học gì?</h1>
+              <p id="homeTodayDate">Hôm nay</p>
+            </div>
+            <div class="home-dashboard-streak" id="homeDashboardStreak" aria-live="polite">
+              <img src="/mathspark-mark.png" alt="" width="22" height="22">
+              <span id="homeDashboardStreakText">0 ngày streak</span>
+            </div>
+          </header>
+          <div class="home-dashboard-main">
+            <section class="home-next-lesson-card" id="homeNextLessonCard" aria-labelledby="homeNextLessonTitle">
+              <div class="home-next-lesson-kicker"><span class="home-next-lesson-icon"><i data-lucide="calendar-days"></i></span><span>Buổi học tiếp theo</span><span class="home-next-lesson-status" id="homeNextLessonStatus">SẮP TỚI</span></div>
+              <h2 id="homeNextLessonTitle">Chưa có buổi học</h2>
+              <p class="home-next-lesson-time" id="homeNextLessonTime">Hãy thiết lập lịch học của bạn.</p>
+              <div class="home-next-lesson-reminder" id="homeNextLessonReminder"><i data-lucide="bell"></i><span id="homeNextLessonReminderText">Gợi ý nhắc trước 15 phút</span></div>
+              <button type="button" class="home-next-lesson-action" id="homeJoinSessionBtn" onclick="openHomeStudySession()"><span id="homeJoinSessionLabel">Vào buổi học</span><i data-lucide="arrow-right"></i></button>
+            </section>
+            <section class="home-upcoming-panel" aria-labelledby="homeUpcomingHeading">
+              <div class="home-upcoming-heading">
+                <h2 id="homeUpcomingHeading">Lịch sắp tới</h2>
+                <button type="button" class="home-view-schedule-link" onclick="openHomeSchedule()">Xem lịch <i data-lucide="chevron-right"></i></button>
+              </div>
+              <div class="home-upcoming-list" id="homeUpcomingList">
+                <div class="home-upcoming-empty">Chưa có buổi học được xếp. Hãy thiết lập lịch rảnh để bắt đầu.</div>
+              </div>
+            </section>
+          </div>
+          <div class="home-dashboard-metrics">
+            <article class="home-dashboard-metric home-exam-metric">
+              <div class="home-metric-copy"><strong id="homeExamDaysMetric">—</strong><span>Đến kỳ thi</span><small id="homeExamNameMetric">Thi vào lớp 10</small></div>
+              <span class="home-metric-symbol"><i data-lucide="calendar-clock"></i></span>
+            </article>
+            <article class="home-dashboard-metric home-topic-metric">
+              <div class="home-metric-copy"><strong id="homeCompletedTopicsMetric">0/0</strong><span>Chuyên đề đã hoàn thành</span><small>Tiến độ học tập của bạn</small></div>
+              <span class="home-metric-symbol"><i data-lucide="book-check"></i></span>
+            </article>
+          </div>
+        </div>
         <div class="hero">
           <div class="hero-copy"><p class="eyebrow">Lộ trình của riêng bạn</p><h1 id="heroGreeting">Chào bạn! ✦</h1><p>Mỗi bài toán là một bước tiến. Cùng xây nền tảng vững chắc và tự tin chinh phục kỳ thi vào lớp 10 nhé.</p><div id="homeCountdown" class="countdown-card home-countdown-card" aria-label="Đếm ngược kỳ thi">
             <div class="countdown-content">
@@ -2030,7 +2224,7 @@
     const navName=name==='document-reader'?'home':name;
     document.querySelectorAll('[data-view]').forEach(b=>b.classList.toggle('active',b.dataset.view===navName));
     if(name==='schedule')renderCalendar();
-    if(name==='home')renderLessons();
+    if(name==='home'){renderLessons();renderHomeDashboard();}
     if(name==='practice')loadExamAttemptHistory();
     // Whenever the user returns to Luyện thi outside an active test, restore both banks.
     // This prevents the last-used bank (especially Kho chuyên đề) from leaving Kho đề hidden.
@@ -2232,7 +2426,129 @@
   function lessonAnswer(btn,index,answer,id){const panel=btn.closest('.notice');panel.querySelectorAll('.option').forEach(o=>o.disabled=true);if(index===answer){btn.classList.add('selected','correct');document.getElementById('lessonFeedback').textContent='Chính xác! Hãy thử tự trình bày vì sao đáp án này đúng.';markLessonDone(id,false)}else{btn.classList.add('selected','wrong');panel.querySelectorAll('.option')[answer].classList.add('correct');document.getElementById('lessonFeedback').textContent='Chưa đúng. Đọc lại định nghĩa, thử giải thích từng phương án rồi làm lại ở mục Luyện thi.'}}
   function markLessonDone(id,toast=true){if(!Array.isArray(state.completedLessons))state.completedLessons=[];if(!state.completedLessons.includes(id))state.completedLessons.push(id);recordStudyActivity('lesson-complete');saveState();renderLessons();if(toast)showToast('Đã lưu tiến độ bài học và cập nhật streak.');}
   function formatScore(value){const n=Number(value);return Number.isFinite(n)?String(Number(n.toFixed(2))):'8'}
-    function updateStats(){const lessonsDone=Array.isArray(state.completedLessons)?state.completedLessons.length:0,plan=Array.isArray(state.plan)?state.plan:[],blocks=plan.flatMap(day=>Array.isArray(day.blocks)?day.blocks:[]),completedIds=Array.isArray(state.completedPlanIds)?state.completedPlanIds:[],planDone=blocks.filter(block=>completedIds.includes(block.id)||block.slotIds?.length&&block.slotIds.every(slotId=>completedIds.includes(planIdFor(block.date,slotId)))).length,total=lessons.length+blocks.length,p=total?Math.round((lessonsDone+planDone)/total*100):0,latestScore=state.latestPracticeScore!==null?state.latestPracticeScore:state.diagnosticPercent;document.getElementById('homeProgress').textContent=p+'%';document.getElementById('homeScore').textContent=latestScore===null?'—':formatScore(latestScore/10);document.getElementById('homeScoreSub').textContent=latestScore===null?'Chưa làm bài test':`Cập nhật ${state.lastPracticeDate||state.diagnosticDate||'sau bài test'}`;document.getElementById('homeTarget').textContent=formatScore(state.targetScore||8);document.getElementById('diagnosticNotice')?.classList.toggle('hidden',state.diagnosticDone)}
+  function homeDateLabel(date){
+    const names=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+    return `${names[date.getDay()]}, ${date.getDate()}/${date.getMonth()+1}`;
+  }
+  function homeRelativeDate(dateValue){
+    const date=new Date(`${String(dateValue||'')}T12:00:00`);
+    if(Number.isNaN(date.getTime()))return String(dateValue||'');
+    const today=new Date();today.setHours(12,0,0,0);
+    const tomorrow=new Date(today);tomorrow.setDate(tomorrow.getDate()+1);
+    const same=(a,b)=>date.getFullYear()===b.getFullYear()&&date.getMonth()===b.getMonth()&&date.getDate()===b.getDate();
+    if(same(date,today))return 'Hôm nay';
+    if(same(date,tomorrow))return 'Ngày mai';
+    const names=['Chủ nhật','Thứ 2','Thứ 3','Thứ 4','Thứ 5','Thứ 6','Thứ 7'];
+    return `${names[date.getDay()]}, ${String(date.getDate()).padStart(2,'0')}/${String(date.getMonth()+1).padStart(2,'0')}`;
+  }
+  function homePlanBlockIsDone(day,block){
+    const ids=new Set(Array.isArray(state.completedPlanIds)?state.completedPlanIds.map(String):[]);
+    if(block?.id&&ids.has(String(block.id)))return true;
+    const date=String(block?.date||day?.date||'');
+    return Array.isArray(block?.slotIds)&&block.slotIds.length>0&&block.slotIds.every(slotId=>ids.has(planIdFor(date,slotId)));
+  }
+  function getHomeUpcomingSessions(){
+    const now=new Date(),items=[];
+    (Array.isArray(state.plan)?state.plan:[]).forEach(day=>{
+      (Array.isArray(day.blocks)?day.blocks:[]).forEach(block=>{
+        const date=String(block.date||day.date||'');
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(date)||homePlanBlockIsDone(day,block))return;
+        const range=String(block.time||block.session||'').match(/(\d{1,2}:\d{2})\s*[–—-]\s*(\d{1,2}:\d{2})/);
+        const start=String(block.start||range?.[1]||'').slice(0,5),end=String(block.end||range?.[2]||'').slice(0,5);
+        if(!/^\d{1,2}:\d{2}$/.test(start))return;
+        const startDate=new Date(`${date}T${start}:00`);
+        const endDate=new Date(`${date}T${(/^\d{1,2}:\d{2}$/.test(end)?end:start)}:00`);
+        if(Number.isNaN(startDate.getTime())||Number.isNaN(endDate.getTime()))return;
+        if(endDate<startDate)endDate.setDate(endDate.getDate()+1);
+        if(endDate<now)return;
+        items.push({id:String(block.id||''),date,start,end:/^\d{1,2}:\d{2}$/.test(end)?end:start,topic:String(block.topic||'Buổi ôn tập'),task:String(block.task||''),startDate,endDate,dayLabel:homeRelativeDate(date),isActive:startDate<=now&&endDate>=now});
+      });
+    });
+    return items.sort((a,b)=>a.startDate-b.startDate||a.topic.localeCompare(b.topic,'vi'));
+  }
+  function homeReminderTime(start){
+    const match=String(start||'').match(/^(\d{1,2}):(\d{2})$/);
+    if(!match)return '';
+    let minutes=Number(match[1])*60+Number(match[2])-15;
+    if(minutes<0)minutes+=1440;
+    return `${String(Math.floor(minutes/60)).padStart(2,'0')}:${String(minutes%60).padStart(2,'0')}`;
+  }
+  function openHomeSchedule(){
+    switchView('schedule');
+    window.setTimeout(()=>{const target=document.getElementById('studyPlan')||document.getElementById('calendarGrid');target?.scrollIntoView({behavior:'smooth',block:'start'})},90);
+  }
+  function openHomeStudySession(){
+    const button=document.getElementById('homeJoinSessionBtn'),blockId=button?.dataset.planBlockId||'';
+    switchView('schedule');
+    window.setTimeout(()=>{
+      const rows=[...document.querySelectorAll('#studyPlan [data-plan-block-id]')];
+      const row=rows.find(node=>node.dataset.planBlockId===blockId);
+      const target=row||document.getElementById('studyPlan');
+      target?.scrollIntoView({behavior:'smooth',block:row?'center':'start'});
+      if(row){row.classList.add('home-session-focus');window.setTimeout(()=>row.classList.remove('home-session-focus'),2200)}
+    },100);
+  }
+  function renderHomeDashboard(){
+    const root=document.getElementById('homeStudyDashboard');
+    if(!root)return;
+    const now=new Date(),todayNode=document.getElementById('homeTodayDate');
+    if(todayNode)todayNode.textContent=homeDateLabel(now);
+    const visibleStreak=typeof getVisibleStudyStreak==='function'?getVisibleStudyStreak():Number(state.studyStreak?.current||0);
+    const streakText=document.getElementById('homeDashboardStreakText');
+    if(streakText)streakText.textContent=visibleStreak>0?`${visibleStreak} ngày streak`:'Bắt đầu streak';
+
+    const sessions=getHomeUpcomingSessions(),next=sessions[0]||null;
+    const title=document.getElementById('homeNextLessonTitle');
+    const time=document.getElementById('homeNextLessonTime');
+    const reminder=document.getElementById('homeNextLessonReminder');
+    const reminderText=document.getElementById('homeNextLessonReminderText');
+    const status=document.getElementById('homeNextLessonStatus');
+    const actionLabel=document.getElementById('homeJoinSessionLabel');
+    const action=document.getElementById('homeJoinSessionBtn');
+    const card=document.getElementById('homeNextLessonCard');
+    if(next){
+      if(title)title.textContent=next.topic;
+      if(time)time.textContent=`${next.isActive?'Đang diễn ra':next.dayLabel} · ${next.start}–${next.end}`;
+      if(reminderText)reminderText.textContent=next.isActive?'Buổi học đang diễn ra':`Nhắc lúc ${homeReminderTime(next.start)}`;
+      if(reminder)reminder.hidden=false;
+      if(status)status.textContent=next.isActive?'ĐANG HỌC':'SẮP TỚI';
+      if(actionLabel)actionLabel.textContent='Vào buổi học';
+      if(action){action.dataset.planBlockId=next.id;action.disabled=false;action.title=`Mở lịch học: ${next.topic}`}
+      if(card)card.classList.remove('is-empty');
+    }else{
+      if(title)title.textContent=Array.isArray(state.plan)&&state.plan.length?'Bạn đã hoàn thành các buổi sắp tới':'Chưa có buổi học tiếp theo';
+      if(time)time.textContent='Thiết lập lịch rảnh để MathSpark gợi ý buổi học phù hợp.';
+      if(reminderText)reminderText.textContent='Bạn có thể cập nhật lịch bất cứ lúc nào';
+      if(reminder)reminder.hidden=false;
+      if(status)status.textContent='SẴN SÀNG';
+      if(actionLabel)actionLabel.textContent='Lập lịch học';
+      if(action){action.dataset.planBlockId='';action.disabled=false;action.title='Mở Lịch trình cá nhân'}
+      if(card)card.classList.add('is-empty');
+    }
+
+    const upcoming=document.getElementById('homeUpcomingList');
+    if(upcoming){
+      const later=sessions.slice(1,4);
+      upcoming.innerHTML=later.length?later.map(item=>{
+        const date=new Date(`${item.date}T12:00:00`);
+        const dateText=`${String(date.getDate()).padStart(2,'0')}/${String(date.getMonth()+1).padStart(2,'0')}`;
+        return `<article class="home-upcoming-row"><div class="home-upcoming-date"><i data-lucide="calendar-days"></i><span>${dateText}</span></div><div class="home-upcoming-topic">${escapeHtml(item.topic)}</div><time class="home-upcoming-time">${escapeHtml(item.start)}</time></article>`;
+      }).join(''):'<div class="home-upcoming-empty">Chưa có buổi học nào khác trong lịch sắp tới.</div>';
+    }
+
+    const daysLeft=examDaysLeft(),daysNode=document.getElementById('homeExamDaysMetric');
+    if(daysNode)daysNode.textContent=daysLeft===null?'—':`${daysLeft} ngày`;
+    const examNameNode=document.getElementById('homeExamNameMetric');
+    if(examNameNode)examNameNode.textContent=(state.examName||'Thi vào lớp 10').trim();
+    const topicLessons=(Array.isArray(lessons)?lessons:[]).filter(lesson=>['chuyen-de','specialty','topic'].includes(String(lesson.category||'').toLowerCase()));
+    const completedIds=new Set((Array.isArray(state.completedLessons)?state.completedLessons:[]).map(String));
+    const completedTopics=topicLessons.filter(lesson=>completedIds.has(String(lesson.id))).length;
+    const topicsNode=document.getElementById('homeCompletedTopicsMetric');
+    if(topicsNode)topicsNode.textContent=`${completedTopics}/${topicLessons.length}`;
+    if(typeof icons==='function')icons();
+  }
+
+    function updateStats(){const lessonsDone=Array.isArray(state.completedLessons)?state.completedLessons.length:0,plan=Array.isArray(state.plan)?state.plan:[],blocks=plan.flatMap(day=>Array.isArray(day.blocks)?day.blocks:[]),completedIds=Array.isArray(state.completedPlanIds)?state.completedPlanIds:[],planDone=blocks.filter(block=>completedIds.includes(block.id)||block.slotIds?.length&&block.slotIds.every(slotId=>completedIds.includes(planIdFor(block.date,slotId)))).length,total=lessons.length+blocks.length,p=total?Math.round((lessonsDone+planDone)/total*100):0,latestScore=state.latestPracticeScore!==null?state.latestPracticeScore:state.diagnosticPercent;document.getElementById('homeProgress').textContent=p+'%';document.getElementById('homeScore').textContent=latestScore===null?'—':formatScore(latestScore/10);document.getElementById('homeScoreSub').textContent=latestScore===null?'Chưa làm bài test':`Cập nhật ${state.lastPracticeDate||state.diagnosticDate||'sau bài test'}`;document.getElementById('homeTarget').textContent=formatScore(state.targetScore||8);document.getElementById('diagnosticNotice')?.classList.toggle('hidden',state.diagnosticDone);if(typeof renderHomeDashboard==='function')renderHomeDashboard()}
   function escapeHtml(s){return String(s).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]))}
 
 
@@ -2626,7 +2942,7 @@
     const el=document.getElementById('studyPlan'),subtitle=document.getElementById('planSubtitle'),badge=document.getElementById('planBadge'),plan=Array.isArray(state.plan)?state.plan:[],blocks=plan.flatMap(day=>Array.isArray(day.blocks)?day.blocks:[]),doneIds=Array.isArray(state.completedPlanIds)?state.completedPlanIds:[];
     if(!plan.length){el.className='empty';el.textContent='Chưa có lộ trình.';subtitle.textContent='';badge.className='pill neutral';badge.textContent='Chưa tạo';return}
     el.className='plan-list';badge.className='pill '+(state.planSource==='ai'?'green':state.planSource==='adaptive'?'green':'gold');badge.textContent=state.planSource==='ai'?'AI cá nhân hóa':state.planSource==='adaptive'?'Đã thích ứng':'Lịch gợi ý';const daysLeft=examDaysLeft(),gap=Math.max(0,Number(state.targetScore||8)-currentScore());subtitle.textContent=`${blocks.length} buổi/tuần · ${STUDY_INTENSITIES[currentStudyIntensity()].label} · mục tiêu ${formatScore(state.targetScore)}/10 · cách ${gap.toFixed(2).replace(/0+$/,'').replace(/\.$/,'')} điểm${daysLeft===null?'':` · còn ${daysLeft} ngày đến thi`}`;
-    el.innerHTML=plan.map(day=>`<article class="plan-item day-plan"><div class="day-plan-head"><div class="day-plan-title"><strong>${escapeHtml(day.day||'')}</strong><span>${escapeHtml(day.date||'')}</span></div><span class="pill ${day.blocks.length?'green':'neutral'}">${day.blocks.length?`${day.blocks.length} khoảng học`:'Không có giờ Rảnh'}</span></div>${day.blocks.length?`<div class="day-timeline">${day.blocks.map(block=>{const done=doneIds.includes(block.id),questionCount=Number(block.questionCount||4);return `<div class="timeline-row ${done?'is-done':''}"><div class="timeline-time"><strong>${escapeHtml(block.time)}</strong><small>${Number(block.duration||30)} phút</small></div><div class="timeline-content"><strong>${escapeHtml(block.topic||'Ôn tập Toán')}</strong><div class="plan-meta"><span class="pill neutral">${escapeHtml(block.level||'Cơ bản')}</span><span>${questionCount} câu gợi ý</span></div><small>${escapeHtml(block.task||'Ôn kiến thức và luyện tập.')}</small></div><label class="plan-check"><input type="checkbox" data-plan-done="${escapeHtml(block.id)}" ${done?'checked':''} aria-label="Đánh dấu ${escapeHtml(block.topic||'buổi học')} đã hoàn thành"><span>Đã hoàn thành</span></label></div>`}).join('')}</div>`:'<p class="day-no-free">Chưa chọn khoảng Rảnh trong ngày này; hãy tô hồng các giờ bạn có thể học.</p>'}</article>`).join('');
+    el.innerHTML=plan.map(day=>`<article class="plan-item day-plan"><div class="day-plan-head"><div class="day-plan-title"><strong>${escapeHtml(day.day||'')}</strong><span>${escapeHtml(day.date||'')}</span></div><span class="pill ${day.blocks.length?'green':'neutral'}">${day.blocks.length?`${day.blocks.length} khoảng học`:'Không có giờ Rảnh'}</span></div>${day.blocks.length?`<div class="day-timeline">${day.blocks.map(block=>{const done=doneIds.includes(block.id),questionCount=Number(block.questionCount||4);return `<div class="timeline-row ${done?'is-done':''}" data-plan-block-id="${escapeHtml(block.id)}"><div class="timeline-time"><strong>${escapeHtml(block.time)}</strong><small>${Number(block.duration||30)} phút</small></div><div class="timeline-content"><strong>${escapeHtml(block.topic||'Ôn tập Toán')}</strong><div class="plan-meta"><span class="pill neutral">${escapeHtml(block.level||'Cơ bản')}</span><span>${questionCount} câu gợi ý</span></div><small>${escapeHtml(block.task||'Ôn kiến thức và luyện tập.')}</small></div><label class="plan-check"><input type="checkbox" data-plan-done="${escapeHtml(block.id)}" ${done?'checked':''} aria-label="Đánh dấu ${escapeHtml(block.topic||'buổi học')} đã hoàn thành"><span>Đã hoàn thành</span></label></div>`}).join('')}</div>`:'<p class="day-no-free">Chưa chọn khoảng Rảnh trong ngày này; hãy tô hồng các giờ bạn có thể học.</p>'}</article>`).join('');
     el.querySelectorAll('[data-plan-done]').forEach(input=>input.addEventListener('change',()=>togglePlanDone(input.dataset.planDone,input.checked)));
   }
   function togglePlanDone(id,done){if(!Array.isArray(state.completedPlanIds))state.completedPlanIds=[];state.completedPlanIds=done?[...new Set([...state.completedPlanIds,id])]:state.completedPlanIds.filter(value=>value!==id);if(done)recordStudyActivity('plan-complete');saveState();renderPlan();showToast(done?'Đã cập nhật tiến độ buổi học và streak.':'Đã bỏ đánh dấu hoàn thành.')}
@@ -3541,7 +3857,7 @@
     const categoryIcons={'chuyen-de':'book-open','de-vao-10':'file-check','de-giua-ky':'clipboard-list','de-cuoi-ky':'award'};
     const remote=(Array.isArray(docs)?docs:[]).map(d=>({id:Number(d.id),title:d.title,category:d.category||'chuyen-de',label:categoryLabels[d.category]||'Tài liệu',description:d.description||'Tài liệu được quản trị viên cập nhật.',tags:[d.tags||'',d.fileName||''].join(' '),icon:categoryIcons[d.category]||'file-text',fileUrl:d.fileUrl||'',fileName:d.fileName||'',author:d.author||'Ban quản trị',isAdminDocument:true,updatedAt:d.updatedAt||d.createdAt||'',createdAt:d.createdAt||''}));
     lessons=[...seedLessons.filter(s=>!s.isAdminDocument),...remote];
-    renderLessons();
+    renderLessons();renderHomeDashboard();
   }
   async function loadSharedDocuments(){try{const r=await fetch('/api/documents',{cache:'no-store'});if(r.ok)mergeServerDocuments(await r.json())}catch(e){/* Static hosting or server offline: retain the local UI. */}}
   function connectSharedDocumentUpdates(){if(!('EventSource' in window))return;try{const es=new EventSource('/api/documents/events');es.addEventListener('documents',e=>{try{mergeServerDocuments(JSON.parse(e.data))}catch(err){console.warn('Invalid document update',err)}})}catch(e){}}
@@ -3549,7 +3865,7 @@
 // Initialization and safe local defaults.
   function scheduleInputsChanged(){state.targetScore=String(Math.min(10,Math.max(0,Number(document.getElementById('targetScore').value||8))));state.examDate=document.getElementById('examDate').value;state.examName=document.getElementById('examName').value.trim();state.studyIntensity=currentStudyIntensity();document.getElementById('targetScore').value=state.targetScore;document.getElementById('settingsTarget').value=state.targetScore;if(state.plan?.length){state.plan=buildLocalPlan(availableSlots());state.planSource='adaptive';renderPlan();document.getElementById('planStatus').innerHTML='<span class="dot live"></span> Lịch đã cập nhật theo mục tiêu, kỳ thi và cường độ học.'}saveState();renderCountdowns()}
   ['targetScore','examDate','examName'].forEach(id=>document.getElementById(id).addEventListener('change',scheduleInputsChanged));document.getElementById('studyIntensity').addEventListener('change',studyIntensityChanged);document.getElementById('examDate').addEventListener('input',renderCountdowns);document.getElementById('examName').addEventListener('input',renderCountdowns);document.getElementById('targetScore').addEventListener('input',()=>{document.getElementById('homeTarget').textContent=formatScore(document.getElementById('targetScore').value||8)});
-  if(state.examDate)document.getElementById('examDate').value=state.examDate;else{let dt=new Date();dt.setMonth(dt.getMonth()+7);document.getElementById('examDate').value=dateKey(dt)}document.getElementById('examName').value=state.examName||'';document.getElementById('targetScore').value=state.targetScore||'8';document.getElementById('settingsTarget').value=state.targetScore||'8';document.getElementById('studyIntensity').value=state.studyIntensity||'balanced';const availabilityMigrated=migrateLegacyAvailability();if(availabilityMigrated)saveState();setupCalendarInteraction();renderLessons();updateStats();renderCalendar();renderGradingHistory();icons();renderStudyStreak();setInterval(renderStudyStreak,60000);renderCountdowns();setInterval(renderCountdowns,1000);const requestedView=location.hash.match(/^#(?:view-)?(home|schedule|practice|grade|settings)$/)?.[1];if(requestedView)switchView(requestedView);checkApiHealth();loadSharedDocuments();connectSharedDocumentUpdates();loadPublishedExams();loadPublishedSpecialtyExams();initializeSupabaseAuth();syncAccountButton();
+  if(state.examDate)document.getElementById('examDate').value=state.examDate;else{let dt=new Date();dt.setMonth(dt.getMonth()+7);document.getElementById('examDate').value=dateKey(dt)}document.getElementById('examName').value=state.examName||'';document.getElementById('targetScore').value=state.targetScore||'8';document.getElementById('settingsTarget').value=state.targetScore||'8';document.getElementById('studyIntensity').value=state.studyIntensity||'balanced';const availabilityMigrated=migrateLegacyAvailability();if(availabilityMigrated)saveState();setupCalendarInteraction();renderLessons();updateStats();renderCalendar();renderGradingHistory();icons();renderStudyStreak();renderHomeDashboard();setInterval(renderStudyStreak,60000);setInterval(renderHomeDashboard,60000);renderCountdowns();setInterval(renderCountdowns,1000);const requestedView=location.hash.match(/^#(?:view-)?(home|schedule|practice|grade|settings)$/)?.[1];if(requestedView)switchView(requestedView);checkApiHealth();loadSharedDocuments();connectSharedDocumentUpdates();loadPublishedExams();loadPublishedSpecialtyExams();initializeSupabaseAuth();syncAccountButton();
 
 // ---------- Published exam bank / one question at a time ----------
 let publishedExams=[];let publishedSpecialtyExams=[];let examAttemptRecords=[];let examAttemptHistoryLoading=false;let viewingSavedExamAttempt=false;let activeExam=null;let activeExamIndex=0;let activeExamAnswers={};let activeExamEssayFiles={};let activeExamEssayPreviewUrls={};let activeExamIntegrity={visibilityHidden:0,fullscreenExits:0,violations:0};let examGuardHooksInstalled=false;let examPhotoPickerOpen=false;let examPhotoPickerHidPage=false;let activeExamStartedAt=0;let activeExamTimer=null;let activeExamFinished=false;let activeExamLastResult=null;let examPdfCache=null;let examPdfCacheId=null;
